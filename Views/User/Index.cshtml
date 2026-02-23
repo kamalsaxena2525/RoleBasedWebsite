@@ -1,0 +1,45 @@
+@{ ViewData["Title"] = "User Dashboard"; }
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>@ViewData["Title"]</h1>
+            <hr />
+            <div class="alert alert-info">
+                <h4>@ViewData["Message"]</h4>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Dashboard</h5>
+                    <p class="card-text">View your personalized dashboard</p>
+                    <a asp-controller="User" asp-action="Dashboard" class="btn btn-primary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Profile</h5>
+                    <p class="card-text">Manage your profile settings</p>
+                    <a asp-controller="User" asp-action="Profile" class="btn btn-primary">Go to Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Home</h5>
+                    <p class="card-text">Return to home page</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Go to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

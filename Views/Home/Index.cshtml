@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Role-Based Website</h1>
+    <p class="lead">This is an ASP.NET Core application with two user roles: <strong>Admin</strong> and <strong>User</strong></p>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4>Admin Role</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Full access to system</li>
+                        <li>Manage users</li>
+                        <li>System settings</li>
+                    </ul>
+                    <p><strong>Login:</strong> admin@admin.com</p>
+                    <p><strong>Password:</strong> Admin@123</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>User Role</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Access to user features</li>
+                        <li>Personal dashboard</li>
+                        <li>Profile management</li>
+                    </ul>
+                    @if (!SignInManager.IsSignedIn(User))
+                    {
+                        <p><strong>Register</strong> a new account to get User role</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    @if (!SignInManager.IsSignedIn(User))
+    {
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <p>Please <a asp-area="Identity" asp-page="/Account/Login">Login</a> or <a asp-area="Identity" asp-page="/Account/Register">Register</a> to continue.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row mt-4">
+            <div class="col-md-12 text-center">
+                <div class="alert alert-success">
+                    <strong>You are logged in!</strong> Use the navigation menu above to access your dashboard.
+                </div>
+            </div>
+        </div>
+    }
+</div>
